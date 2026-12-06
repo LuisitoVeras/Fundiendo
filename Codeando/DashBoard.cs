@@ -123,7 +123,7 @@ namespace Codeando.Presentation
 
             editorCodigo1.Text = "using System;\r\n\r\npublic class Solution\r\n{\r\n    public void Prueba()\r\n    {\r\n        Console.WriteLine(\"Hola\");\r\n    }\r\n}";
             editorCodigo1.Dock = DockStyle.Fill;
-            panel1.Controls.Add(editorCodigo1);
+            panelLineasCodigo.Controls.Add(editorCodigo1);
         }
 
 
@@ -268,6 +268,33 @@ namespace Codeando.Presentation
         private void txtDescripcionProblema_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void panel4_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panelProblema1_MouseEnter(object sender, EventArgs e)
+        {
+            if (sender is Control panel)
+            {
+                panel.BackColor = Color.FromArgb(48, 48, 52);
+            }
+        }
+
+        private void panelProblema1_MouseLeave(object sender, EventArgs e)
+        {
+            if (sender is Control panel)
+            {
+                panel.BackColor = Color.FromArgb(37, 37, 38);
+            }
+        }
+
+        private void pBoxLineas_Click(object sender, EventArgs e)
+        {
+            if (flpSideBar.Visible) flpSideBar.Visible = false;
+            else flpSideBar.Visible = true;
         }
     }
 }

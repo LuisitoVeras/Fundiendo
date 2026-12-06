@@ -13,7 +13,7 @@ namespace Codeando
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new IniciarSesion());
+            Application.Run(new DashBoard());
         }
         //probadando el github con el pajaro de lui
     }
