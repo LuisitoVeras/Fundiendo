@@ -59,5 +59,15 @@ namespace Codeando.Presentation.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap lineas_horizontales_boton {
+            get {
+                object obj = ResourceManager.GetObject("lineas horizontales boton", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

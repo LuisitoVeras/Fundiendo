@@ -35,6 +35,18 @@ namespace Codeando.Presentation
             MessageBox.Show(mensaje, "Iniciar Sesion", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
+        private bool mensajeConfirmar (string pregunta, string palabraConfirmacion)
+        {
+            DialogResult resultado = MessageBox.Show(pregunta, palabraConfirmacion, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (resultado == DialogResult.Yes)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
         private async void abrirFormulario(Form form)
         {
             form.Show();
@@ -85,9 +97,7 @@ namespace Codeando.Presentation
 
         private void BtnSalir_Click(object sender, EventArgs e)
         {
-            DialogResult resultado = MessageBox.Show( "¿Está seguro de que desea salir?", "Confirmar salida", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (resultado == DialogResult.Yes)
+            if (mensajeConfirmar("¿Está seguro de que desea salir?", "Confirmar salida"))
             {
                 Application.Exit();
             }

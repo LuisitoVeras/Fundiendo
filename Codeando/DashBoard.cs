@@ -14,6 +14,7 @@ namespace Codeando.Presentation
     {
 
         private Scintilla editorCodigo1;
+        private Image imagenOriginal;
 
         public DashBoard()
         {
@@ -132,6 +133,50 @@ namespace Codeando.Presentation
         }
 
 
+
+
+        #endregion
+
+        #region variables globales
+        //SoundPlayer sonidoMinecraft = new SoundPlayer(
+        //        "C:\\Sonidos Codeando\\minecraft-click_HRhlZ0U6.wav"
+        //        );
+        #endregion
+
+        #region Metodos
+
+        private void mensajeOk(string mensaje)
+        {
+            MessageBox.Show(mensaje, "Iniciar Sesion", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void mensajeError(string mensaje)
+        {
+            MessageBox.Show(mensaje, "Iniciar Sesion", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private async void abrirFormulario(Form form)
+        {
+            form.Show();
+            this.Hide();
+        }
+
+        public void EmitirSonidoMinecraft()
+        {
+            //sonidoMinecraft.Play();
+        }
+
+        private bool mensajeConfirmar(string pregunta, string palabraConfirmacion)
+        {
+            DialogResult resultado = MessageBox.Show(pregunta, palabraConfirmacion, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (resultado == DialogResult.Yes)
+            {
+                return true;
+            }
+
+            return false;
+        }
         #endregion
 
         private void DashBoard_Load(object sender, EventArgs e)
@@ -150,6 +195,77 @@ namespace Codeando.Presentation
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_MouseEnter(object sender, EventArgs e)
+        {
+            imagenOriginal = pBoxLineas.Image;
+
+            pBoxLineas.Image = OscurecerImagen(imagenOriginal, 0.75f);
+            pBoxLineas.Cursor = Cursors.Hand;
+
+        }
+
+        private void pictureBox1_MouseLeave(object sender, EventArgs e)
+        {
+            pBoxLineas.Image = imagenOriginal;
+        }
+
+        private Bitmap OscurecerImagen(Image img, float brillo)
+        {
+            Bitmap bmpOscuro = new Bitmap(img.Width, img.Height);
+
+            using (Graphics g = Graphics.FromImage(bmpOscuro))
+            {
+                float[][] matriz = {
+            new float[] {brillo, 0, 0, 0, 0},
+            new float[] {0, brillo, 0, 0, 0},
+            new float[] {0, 0, brillo, 0, 0},
+            new float[] {0, 0, 0, 1, 0},
+            new float[] {0, 0, 0, 0, 1}
+        };
+
+                var atributos = new System.Drawing.Imaging.ImageAttributes();
+                atributos.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix(matriz));
+
+                g.DrawImage(img,
+                    new Rectangle(0, 0, img.Width, img.Height),
+                    0, 0, img.Width, img.Height,
+                    GraphicsUnit.Pixel,
+                    atributos);
+            }
+
+            return bmpOscuro;
+        }
+
+        private void BtnSalir_MouseEnter(object sender, EventArgs e)
+        {
+            if (sender is Control btn)
+            {
+                btn.BackColor = Color.Silver;
+            }
+        }
+
+        private void BtnSalir_MouseLeave(object sender, EventArgs e)
+        {
+            if (sender is Control btn)
+            {
+                btn.BackColor = Color.Transparent;
+            }
+
+        }
+
+        private void BtnSalir_Click(object sender, EventArgs e)
+        {
+            if (mensajeConfirmar("¿Está seguro de que desea salir?", "Confirmar salida"))
+            {
+                Application.Exit();
+            }
+        }
+
+        private void txtDescripcionProblema_Click(object sender, EventArgs e)
         {
 
         }
