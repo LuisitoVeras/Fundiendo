@@ -28,39 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DashBoard));
-            txtCodigo = new TextBox();
-            txtConsola = new TextBox();
             BtnCompilar = new Button();
+            panel1 = new Panel();
+            panel2 = new Panel();
+            lblDescripcionProblema = new Label();
+            lblTituloProblema = new Label();
+            panel3 = new Panel();
+            panel2.SuspendLayout();
             SuspendLayout();
-            // 
-            // txtCodigo
-            // 
-            txtCodigo.AcceptsTab = true;
-            txtCodigo.BackColor = Color.FromArgb(79, 79, 79);
-            txtCodigo.BorderStyle = BorderStyle.None;
-            txtCodigo.Font = new Font("Cascadia Code", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtCodigo.ForeColor = Color.White;
-            txtCodigo.Location = new Point(12, 12);
-            txtCodigo.Multiline = true;
-            txtCodigo.Name = "txtCodigo";
-            txtCodigo.Size = new Size(645, 571);
-            txtCodigo.TabIndex = 0;
-            txtCodigo.Text = resources.GetString("txtCodigo.Text");
-            txtCodigo.TextChanged += txtCodigo_TextChanged;
-            // 
-            // txtConsola
-            // 
-            txtConsola.BackColor = Color.Black;
-            txtConsola.BorderStyle = BorderStyle.None;
-            txtConsola.Font = new Font("Cascadia Code", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtConsola.ForeColor = Color.White;
-            txtConsola.Location = new Point(680, 12);
-            txtConsola.Multiline = true;
-            txtConsola.Name = "txtConsola";
-            txtConsola.ReadOnly = true;
-            txtConsola.Size = new Size(319, 571);
-            txtConsola.TabIndex = 1;
             // 
             // BtnCompilar
             // 
@@ -69,35 +44,89 @@
             BtnCompilar.FlatStyle = FlatStyle.Popup;
             BtnCompilar.Font = new Font("OCR A Extended", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BtnCompilar.ForeColor = Color.Black;
-            BtnCompilar.Location = new Point(376, 621);
+            BtnCompilar.Location = new Point(834, 773);
             BtnCompilar.Name = "BtnCompilar";
-            BtnCompilar.Size = new Size(299, 59);
+            BtnCompilar.Size = new Size(314, 59);
             BtnCompilar.TabIndex = 6;
             BtnCompilar.Text = "Compílar";
             BtnCompilar.UseVisualStyleBackColor = false;
             BtnCompilar.Click += button1_Click;
+            // 
+            // panel1
+            // 
+            panel1.Location = new Point(808, 121);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(682, 646);
+            panel1.TabIndex = 7;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.FromArgb(75, 85, 99);
+            panel2.Controls.Add(lblDescripcionProblema);
+            panel2.Controls.Add(lblTituloProblema);
+            panel2.Location = new Point(316, 121);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(460, 696);
+            panel2.TabIndex = 8;
+            // 
+            // lblDescripcionProblema
+            // 
+            lblDescripcionProblema.AutoSize = true;
+            lblDescripcionProblema.Font = new Font("OCR A Extended", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDescripcionProblema.ForeColor = SystemColors.ControlLightLight;
+            lblDescripcionProblema.Location = new Point(14, 87);
+            lblDescripcionProblema.Name = "lblDescripcionProblema";
+            lblDescripcionProblema.Size = new Size(122, 24);
+            lblDescripcionProblema.TabIndex = 1;
+            lblDescripcionProblema.Text = "Temporal";
+            // 
+            // lblTituloProblema
+            // 
+            lblTituloProblema.AutoSize = true;
+            lblTituloProblema.Font = new Font("OCR A Extended", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTituloProblema.ForeColor = SystemColors.ControlLightLight;
+            lblTituloProblema.Location = new Point(14, 20);
+            lblTituloProblema.Name = "lblTituloProblema";
+            lblTituloProblema.Size = new Size(201, 39);
+            lblTituloProblema.TabIndex = 0;
+            lblTituloProblema.Text = "Temporal";
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.Gainsboro;
+            panel3.Dock = DockStyle.Top;
+            panel3.ForeColor = SystemColors.ButtonHighlight;
+            panel3.Location = new Point(0, 0);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(1528, 55);
+            panel3.TabIndex = 9;
             // 
             // DashBoard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(26, 26, 26);
-            ClientSize = new Size(1021, 699);
+            ClientSize = new Size(1528, 857);
+            Controls.Add(panel3);
+            Controls.Add(panel2);
+            Controls.Add(panel1);
             Controls.Add(BtnCompilar);
-            Controls.Add(txtConsola);
-            Controls.Add(txtCodigo);
             Name = "DashBoard";
             Text = "DashBoard";
             FormClosed += DashBoard_FormClosed;
             Load += DashBoard_Load;
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
-
-        private TextBox txtCodigo;
-        private TextBox txtConsola;
         private Button BtnCompilar;
+        private Panel editorCodigo;
+        private Panel panel1;
+        private Panel panel2;
+        private Label lblTituloProblema;
+        private Label lblDescripcionProblema;
+        private Panel panel3;
     }
 }

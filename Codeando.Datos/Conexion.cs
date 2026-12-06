@@ -1,5 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,39 +9,42 @@ namespace Codeando.Datos
 {
     public class Conexion
     {
-        private readonly string cadenaConexion;
-        private string Servidor;
-        private string Base;
-        private string Usuario;
-        private string Password;
-        private bool SeguridadIntegrada;
-        private bool ConfiarCertificado;
+        private string cadenaConexion;
+        private int port;
+        private string database;
+        private string user;
+        private string host;
 
         public Conexion ()
         {
-            Servidor = "servidor-nuevo.database.windows.net";
-            Base = "dbCodeando";
-            Password = "\\6jLJV4r71yF";
-            Usuario = "KANYELAPARA";
-            SeguridadIntegrada = false;
-            ConfiarCertificado = true;
+            host = "db.ifmiqpadjfjtkqniffft.supabase.co";
+            port = 5432;
+            database = "postgres";
+            user = "postgres";
 
-            this.cadenaConexion = new SqlConnectionStringBuilder
+            var builder = new NpgsqlConnectionStringBuilder
             {
-                DataSource = Servidor,
-                InitialCatalog = Base,
-                IntegratedSecurity = SeguridadIntegrada,
-                UserID = Usuario,
-                Password = Password,
-                TrustServerCertificate = ConfiarCertificado
-            }.ConnectionString;
+                Host = host,
+                Port = port,
+                Database = database,
+                Username = user,
+                Password = "goldoNari1234",
+
+                SslMode = SslMode.Require,
+                TrustServerCertificate = true,
+
+                Pooling = true,
+                Timeout = 15
+            };
+
+            cadenaConexion = builder.ToString();
         }
 
-        public SqlConnection crearConexion ()
+        public NpgsqlConnection crearConexion ()
         {
             try
             {
-                return new SqlConnection(cadenaConexion);
+                return new NpgsqlConnection(cadenaConexion);
             }
             catch (Exception ex)
             {

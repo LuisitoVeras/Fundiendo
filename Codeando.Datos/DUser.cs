@@ -14,15 +14,15 @@ namespace Codeando.Datos
             try
             {
                 using var conexion = new Conexion().crearConexion();
+                string sqlQuery = "SELECT verificar_usuario(@p_username, @p_password);";
 
                 int resultado = conexion.QuerySingle<int>(
-                    "verificar_usuario",
+                    sqlQuery,
                     new
                     {
-                        nombreUsuario = Usuario.username,
-                        contraseña = Usuario.password
-                    },
-                    commandType: CommandType.StoredProcedure
+                        p_username = Usuario.username,
+                        p_password = Usuario.password
+                    }
                     );
 
                 return resultado == 1;
