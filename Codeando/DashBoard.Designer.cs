@@ -34,6 +34,8 @@
             lblDescripcionProblema = new Label();
             lblTituloProblema = new Label();
             panel3 = new Panel();
+            linkLabel1 = new LinkLabel();
+            panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
             // 
@@ -54,6 +56,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(linkLabel1);
             panel1.Location = new Point(808, 121);
             panel1.Name = "panel1";
             panel1.Size = new Size(682, 646);
@@ -101,6 +104,16 @@
             panel3.Size = new Size(1528, 55);
             panel3.TabIndex = 9;
             // 
+            // linkLabel1
+            // 
+            linkLabel1.AutoSize = true;
+            linkLabel1.Location = new Point(245, 168);
+            linkLabel1.Name = "linkLabel1";
+            linkLabel1.Size = new Size(76, 20);
+            linkLabel1.TabIndex = 0;
+            linkLabel1.TabStop = true;
+            linkLabel1.Text = "linkLabel1";
+            // 
             // DashBoard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -115,6 +128,8 @@
             Text = "DashBoard";
             FormClosed += DashBoard_FormClosed;
             Load += DashBoard_Load;
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             ResumeLayout(false);
@@ -128,5 +143,6 @@
         private Label lblTituloProblema;
         private Label lblDescripcionProblema;
         private Panel panel3;
+        private LinkLabel linkLabel1;
     }
 }
