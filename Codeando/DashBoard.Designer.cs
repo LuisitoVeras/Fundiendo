@@ -30,13 +30,15 @@
         {
             BtnCompilar = new Button();
             panel1 = new Panel();
+            linkLabel1 = new LinkLabel();
             panel2 = new Panel();
             lblDescripcionProblema = new Label();
             lblTituloProblema = new Label();
             panel3 = new Panel();
-            linkLabel1 = new LinkLabel();
+            pictureBox1 = new PictureBox();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // BtnCompilar
@@ -61,6 +63,16 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(682, 646);
             panel1.TabIndex = 7;
+            // 
+            // linkLabel1
+            // 
+            linkLabel1.AutoSize = true;
+            linkLabel1.Location = new Point(245, 168);
+            linkLabel1.Name = "linkLabel1";
+            linkLabel1.Size = new Size(76, 20);
+            linkLabel1.TabIndex = 0;
+            linkLabel1.TabStop = true;
+            linkLabel1.Text = "linkLabel1";
             // 
             // panel2
             // 
@@ -104,15 +116,13 @@
             panel3.Size = new Size(1528, 55);
             panel3.TabIndex = 9;
             // 
-            // linkLabel1
+            // pictureBox1
             // 
-            linkLabel1.AutoSize = true;
-            linkLabel1.Location = new Point(245, 168);
-            linkLabel1.Name = "linkLabel1";
-            linkLabel1.Size = new Size(76, 20);
-            linkLabel1.TabIndex = 0;
-            linkLabel1.TabStop = true;
-            linkLabel1.Text = "linkLabel1";
+            pictureBox1.Location = new Point(142, 141);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(125, 62);
+            pictureBox1.TabIndex = 10;
+            pictureBox1.TabStop = false;
             // 
             // DashBoard
             // 
@@ -120,6 +130,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(26, 26, 26);
             ClientSize = new Size(1528, 857);
+            Controls.Add(pictureBox1);
             Controls.Add(panel3);
             Controls.Add(panel2);
             Controls.Add(panel1);
@@ -132,6 +143,7 @@
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -144,5 +156,6 @@
         private Label lblDescripcionProblema;
         private Panel panel3;
         private LinkLabel linkLabel1;
+        private PictureBox pictureBox1;
     }
 }
