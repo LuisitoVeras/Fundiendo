@@ -17,10 +17,10 @@ namespace Codeando.Datos
 
         public Conexion ()
         {
-            host = "db.ifmiqpadjfjtkqniffft.supabase.co";
+            host = "aws-1-us-west-2.pooler.supabase.com";
             port = 5432;
             database = "postgres";
-            user = "postgres";
+            user = "postgres.ifmiqpadjfjtkqniffft";
 
             var builder = new NpgsqlConnectionStringBuilder
             {
