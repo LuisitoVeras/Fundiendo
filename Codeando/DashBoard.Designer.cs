@@ -32,17 +32,14 @@
             BtnCompilar = new Button();
             panelLineasCodigo = new Panel();
             panelTop = new Panel();
+            label1 = new Label();
             pBoxLineas = new PictureBox();
-            panelProblema1 = new Panel();
-            txtDescripcionProblema = new Label();
             flpSideBar = new FlowLayoutPanel();
             panelCodigo = new Panel();
             flpDashBoard = new FlowLayoutPanel();
             BtnSalir = new Button();
             panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pBoxLineas).BeginInit();
-            panelProblema1.SuspendLayout();
-            flpSideBar.SuspendLayout();
             panelCodigo.SuspendLayout();
             flpDashBoard.SuspendLayout();
             SuspendLayout();
@@ -91,6 +88,7 @@
             // panelTop
             // 
             panelTop.BackColor = Color.White;
+            panelTop.Controls.Add(label1);
             panelTop.Controls.Add(BtnSalir);
             panelTop.Controls.Add(pBoxLineas);
             panelTop.Dock = DockStyle.Top;
@@ -99,6 +97,18 @@
             panelTop.Name = "panelTop";
             panelTop.Size = new Size(1528, 55);
             panelTop.TabIndex = 9;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("OCR A Extended", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.ActiveCaptionText;
+            label1.Location = new Point(82, 4);
+            label1.Name = "label1";
+            label1.Size = new Size(272, 46);
+            label1.TabIndex = 12;
+            label1.Text = "FUNDIENDO";
             // 
             // pBoxLineas
             // 
@@ -115,36 +125,10 @@
             pBoxLineas.MouseEnter += pictureBox1_MouseEnter;
             pBoxLineas.MouseLeave += pictureBox1_MouseLeave;
             // 
-            // panelProblema1
-            // 
-            panelProblema1.BackColor = Color.FromArgb(37, 37, 38);
-            panelProblema1.Controls.Add(txtDescripcionProblema);
-            panelProblema1.Location = new Point(8, 13);
-            panelProblema1.Name = "panelProblema1";
-            panelProblema1.Padding = new Padding(5, 10, 5, 10);
-            panelProblema1.Size = new Size(290, 69);
-            panelProblema1.TabIndex = 0;
-            panelProblema1.MouseEnter += panelProblema1_MouseEnter;
-            panelProblema1.MouseLeave += panelProblema1_MouseLeave;
-            // 
-            // txtDescripcionProblema
-            // 
-            txtDescripcionProblema.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            txtDescripcionProblema.AutoSize = true;
-            txtDescripcionProblema.Font = new Font("OCR A Extended", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtDescripcionProblema.ForeColor = Color.FromArgb(241, 241, 241);
-            txtDescripcionProblema.Location = new Point(58, 18);
-            txtDescripcionProblema.Name = "txtDescripcionProblema";
-            txtDescripcionProblema.Size = new Size(158, 32);
-            txtDescripcionProblema.TabIndex = 0;
-            txtDescripcionProblema.Text = "temporal";
-            txtDescripcionProblema.Click += txtDescripcionProblema_Click;
-            // 
             // flpSideBar
             // 
             flpSideBar.AutoScroll = true;
             flpSideBar.BackColor = Color.FromArgb(24, 24, 24);
-            flpSideBar.Controls.Add(panelProblema1);
             flpSideBar.Dock = DockStyle.Left;
             flpSideBar.FlowDirection = FlowDirection.TopDown;
             flpSideBar.Location = new Point(3, 3);
@@ -188,10 +172,8 @@
             FormClosed += DashBoard_FormClosed;
             Load += DashBoard_Load;
             panelTop.ResumeLayout(false);
+            panelTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pBoxLineas).EndInit();
-            panelProblema1.ResumeLayout(false);
-            panelProblema1.PerformLayout();
-            flpSideBar.ResumeLayout(false);
             panelCodigo.ResumeLayout(false);
             flpDashBoard.ResumeLayout(false);
             ResumeLayout(false);
@@ -204,10 +186,9 @@
         private Panel panelTop;
         private PictureBox pBoxLineas;
         private Button BtnSalir;
-        private Panel panelProblema1;
-        private Label txtDescripcionProblema;
         private FlowLayoutPanel flpSideBar;
         private Panel panelCodigo;
         private FlowLayoutPanel flpDashBoard;
+        private Label label1;
     }
 }

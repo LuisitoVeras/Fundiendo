@@ -1,4 +1,5 @@
-﻿using Codeando.Negocio;
+﻿using Codeando.Entidad;
+using Codeando.Negocio;
 using ScintillaNET;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,7 @@ namespace Codeando.Presentation
         {
             InitializeComponent();
             InicializarEditor();
+            cargarProblemas();
         }
 
         private void DashBoard_FormClosed(object sender, FormClosedEventArgs e)
@@ -177,6 +179,79 @@ namespace Codeando.Presentation
 
             return false;
         }
+
+        private void cargarProblemas ()
+        {
+            NProblema problema = new NProblema();
+            List<Problema> listaProblemas = problema.listarProblemas();
+
+            foreach (Problema prob in listaProblemas)
+            {
+                Panel tarjeta = crearTarjeta(prob, flpSideBar);
+                Label titulo = crearTitulo(prob.id_problema, prob.titulo_problema);
+                Label dificultad = crearDificultad(prob.dificultad_problema);
+
+                tarjeta.Controls.Add(titulo);
+                tarjeta.Controls.Add(dificultad);
+                flpSideBar.Controls.Add(tarjeta);
+            }
+        }
+
+
+        private Panel crearTarjeta (Problema prob, FlowLayoutPanel sidebar)
+        {
+            Panel tarjeta = new Panel
+            {
+                Width = sidebar.ClientSize.Width - 16,
+                Height = 60,
+                BackColor = Color.FromArgb(37, 37, 38),
+                Margin = new Padding(4, 0, 4, 8),
+                Cursor = Cursors.Hand,
+                Tag = prob // Guardamos el objeto completo aquí
+            };
+
+            return tarjeta;
+        }
+
+        private Label crearTitulo (long idProblema, string tituloProblema)
+        {
+            Label lblTitulo = new Label
+            {
+                Text = $"{idProblema}. {tituloProblema}",
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                Location = new Point(10, 8),
+                AutoSize = true
+            };
+
+            return lblTitulo;
+        }
+
+        private Label crearDificultad (string dificultadProblema)
+        {
+            Label lblDificultad = new Label
+            {
+                Text = dificultadProblema,
+                ForeColor = ObtenerColorDificultad(dificultadProblema),
+                Font = new Font("Segoe UI", 8.5f, FontStyle.Regular),
+                Location = new Point(10, 33),
+                AutoSize = true
+            };
+
+            return lblDificultad;
+        }
+
+        private Color ObtenerColorDificultad(string dificultad)
+        {
+            switch (dificultad?.ToLower())
+            {
+                case "fácil": return Color.FromArgb(0, 184, 163);
+                case "media": return Color.FromArgb(255, 192, 30);
+                case "difícil": return Color.FromArgb(255, 55, 95);
+                default: return Color.LightGray;
+            }
+        }
+
         #endregion
 
         private void DashBoard_Load(object sender, EventArgs e)

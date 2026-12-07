@@ -6,15 +6,15 @@ namespace Codeando.Entidad
 {
     public class Problema
     {
-        int idProblema {  get; set; }
-        string inputs { get; set; }
-        string outputs { get; set; }
-        int tiempoLimite { get; set; }
-        int memoriaLimite { get; set; }
-        bool disponible { get; set; }
-        string dificultad { get; set; }
-        string titulo { get; set; }
-        string descripcion { get; set; }
+        public long id_problema { get; set; }
+        public string titulo_problema { get; set; }
+        public string descripcion_problema { get; set; }
+        public string dificultad_problema { get; set; }
+        public int tiempoLimite_problema { get; set; }
+        public string outputs_problema { get; set; }
+        public string inputs_problema { get; set; }
+        public string setup_problema { get; set; }
+        public string nombreMetodo_problema { get; set; }
     }
 
 
