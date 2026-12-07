@@ -89,6 +89,7 @@
             panelLineasCodigo.Name = "panelLineasCodigo";
             panelLineasCodigo.Size = new Size(979, 646);
             panelLineasCodigo.TabIndex = 7;
+            panelLineasCodigo.Paint += panelLineasCodigo_Paint;
             // 
             // panelTop
             // 

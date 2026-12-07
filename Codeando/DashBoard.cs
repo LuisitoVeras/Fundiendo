@@ -221,7 +221,7 @@ namespace Codeando.Presentation
                 BackColor = Color.FromArgb(37, 37, 38),
                 Margin = new Padding(4, 0, 4, 8),
                 Cursor = Cursors.Hand,
-                Tag = prob 
+                Tag = prob
             };
 
             return tarjeta;
@@ -396,13 +396,14 @@ namespace Codeando.Presentation
 
         }
 
-        private void SeleccionarProblema (Problema prob)
+        private void SeleccionarProblema(Problema prob)
         {
             lblTituloProblema.Text = prob.titulo_problema;
             lblDificultad.Text = prob.dificultad_problema;
             lblDificultad.ForeColor = ObtenerColorDificultad(lblDificultad.Text);
             RtbDescripcionProblema.Text = prob.descripcion_problema;
-            
+            editorCodigo1.Text = prob.setup_problema;
+
         }
 
         private void MoverVentana_MouseDown(object sender, MouseEventArgs e)
@@ -412,6 +413,11 @@ namespace Codeando.Presentation
                 ReleaseCapture();
                 SendMessage(Handle, WM_NCLBUTTONDOWN, HT_CAPTION, 0);
             }
+        }
+
+        private void panelLineasCodigo_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
