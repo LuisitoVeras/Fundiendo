@@ -59,7 +59,7 @@ namespace Codeando.Presentation
 
             if (existe)
             {
-                DashBoard dashBoard = new DashBoard();
+                ListadoProblemas dashBoard = new ListadoProblemas();
                 await Task.Delay(1);
                 abrirFormulario(dashBoard);
             }
