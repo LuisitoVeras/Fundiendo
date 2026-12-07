@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
@@ -13,6 +14,14 @@ namespace Codeando.Presentation
 {
     public partial class DashBoard : Form
     {
+        public const int WM_NCLBUTTONDOWN = 0xA1;
+        public const int HT_CAPTION = 0x2;
+
+        [DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
+
+        [DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
 
         private Scintilla editorCodigo1;
         private Image imagenOriginal;
@@ -22,11 +31,12 @@ namespace Codeando.Presentation
             InitializeComponent();
             InicializarEditor();
             cargarProblemas();
+            panelTop.MouseDown += MoverVentana_MouseDown;
+            lblTituloApp.MouseDown += MoverVentana_MouseDown;
         }
 
         private void DashBoard_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //Close unicamente temporal en lo que se hace un Front más decente (Esto no es necesariamente la mejor opción)
             Application.Exit();
         }
 
@@ -180,7 +190,7 @@ namespace Codeando.Presentation
             return false;
         }
 
-        private void cargarProblemas ()
+        private void cargarProblemas()
         {
             NProblema problema = new NProblema();
             List<Problema> listaProblemas = problema.listarProblemas();
@@ -194,11 +204,15 @@ namespace Codeando.Presentation
                 tarjeta.Controls.Add(titulo);
                 tarjeta.Controls.Add(dificultad);
                 flpSideBar.Controls.Add(tarjeta);
+
+                tarjeta.Click += (s, e) => SeleccionarProblema(prob);
+                titulo.Click += (s, e) => SeleccionarProblema(prob);
+                dificultad.Click += (s, e) => SeleccionarProblema(prob);
             }
         }
 
 
-        private Panel crearTarjeta (Problema prob, FlowLayoutPanel sidebar)
+        private Panel crearTarjeta(Problema prob, FlowLayoutPanel sidebar)
         {
             Panel tarjeta = new Panel
             {
@@ -207,13 +221,13 @@ namespace Codeando.Presentation
                 BackColor = Color.FromArgb(37, 37, 38),
                 Margin = new Padding(4, 0, 4, 8),
                 Cursor = Cursors.Hand,
-                Tag = prob // Guardamos el objeto completo aquí
+                Tag = prob 
             };
 
             return tarjeta;
         }
 
-        private Label crearTitulo (long idProblema, string tituloProblema)
+        private Label crearTitulo(long idProblema, string tituloProblema)
         {
             Label lblTitulo = new Label
             {
@@ -227,7 +241,7 @@ namespace Codeando.Presentation
             return lblTitulo;
         }
 
-        private Label crearDificultad (string dificultadProblema)
+        private Label crearDificultad(string dificultadProblema)
         {
             Label lblDificultad = new Label
             {
@@ -370,6 +384,34 @@ namespace Codeando.Presentation
         {
             if (flpSideBar.Visible) flpSideBar.Visible = false;
             else flpSideBar.Visible = true;
+        }
+
+        private void flpDashBoard_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void flpSideBar_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void SeleccionarProblema (Problema prob)
+        {
+            lblTituloProblema.Text = prob.titulo_problema;
+            lblDificultad.Text = prob.dificultad_problema;
+            lblDificultad.ForeColor = ObtenerColorDificultad(lblDificultad.Text);
+            RtbDescripcionProblema.Text = prob.descripcion_problema;
+            
+        }
+
+        private void MoverVentana_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                ReleaseCapture();
+                SendMessage(Handle, WM_NCLBUTTONDOWN, HT_CAPTION, 0);
+            }
         }
     }
 }
