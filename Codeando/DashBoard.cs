@@ -165,7 +165,6 @@ namespace Codeando.Presentation
         {
             icbFlechaAtras.IconChar = IconChar.ArrowLeft;
             icbFlechaAtras.IconSize = 20;
-            icbFlechaAtras.Cursor = Cursors.Hand;
         }
         private void EstirarDashboard()
         {
