@@ -15,7 +15,7 @@ namespace Codeando.Entidad
         public string inputs_problema { get; set; }
         public string setup_problema { get; set; }
         public string nombreMetodo_problema { get; set; }
-        public string descripcion_corta { get; set; }
+        public string descripcionCorta_problema { get; set; }
     }
 
 

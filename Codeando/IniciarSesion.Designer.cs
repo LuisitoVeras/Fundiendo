@@ -147,6 +147,7 @@
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "IniciarSesion";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Codeando";
             Load += IniciarSesion_Load;
             panel1.ResumeLayout(false);

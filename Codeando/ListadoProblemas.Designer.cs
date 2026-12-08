@@ -28,52 +28,76 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Button button1;
-            flowLayoutPanel1 = new FlowLayoutPanel();
+            Button BtnSalir;
+            Button BtnMinimizar;
+            flpProblemas = new FlowLayoutPanel();
             label1 = new Label();
             lblTituloApp = new Label();
             pBoxLineas = new PictureBox();
             panelTop = new Panel();
-            button1 = new Button();
+            BtnSalir = new Button();
+            BtnMinimizar = new Button();
             ((System.ComponentModel.ISupportInitialize)pBoxLineas).BeginInit();
             panelTop.SuspendLayout();
             SuspendLayout();
             // 
-            // button1
+            // BtnSalir
             // 
-            button1.BackColor = Color.Transparent;
-            button1.BackgroundImageLayout = ImageLayout.None;
-            button1.Dock = DockStyle.Right;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("OCR A Extended", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.Black;
-            button1.Location = new Point(1307, 0);
-            button1.Name = "button1";
-            button1.Size = new Size(74, 55);
-            button1.TabIndex = 16;
-            button1.Text = "X";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
+            BtnSalir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            BtnSalir.BackColor = Color.Transparent;
+            BtnSalir.BackgroundImageLayout = ImageLayout.None;
+            BtnSalir.FlatAppearance.BorderSize = 0;
+            BtnSalir.FlatStyle = FlatStyle.Flat;
+            BtnSalir.Font = new Font("OCR A Extended", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            BtnSalir.ForeColor = Color.Black;
+            BtnSalir.Location = new Point(1307, 0);
+            BtnSalir.Name = "BtnSalir";
+            BtnSalir.Size = new Size(74, 55);
+            BtnSalir.TabIndex = 16;
+            BtnSalir.Text = "X";
+            BtnSalir.UseVisualStyleBackColor = false;
+            BtnSalir.Click += BtnSalir_Click;
             // 
-            // flowLayoutPanel1
+            // BtnMinimizar
             // 
-            flowLayoutPanel1.Location = new Point(12, 187);
-            flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1357, 459);
-            flowLayoutPanel1.TabIndex = 2;
+            BtnMinimizar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            BtnMinimizar.BackColor = Color.Transparent;
+            BtnMinimizar.BackgroundImageLayout = ImageLayout.None;
+            BtnMinimizar.FlatAppearance.BorderSize = 0;
+            BtnMinimizar.FlatStyle = FlatStyle.Flat;
+            BtnMinimizar.Font = new Font("OCR A Extended", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            BtnMinimizar.ForeColor = Color.Black;
+            BtnMinimizar.Location = new Point(1236, 0);
+            BtnMinimizar.Name = "BtnMinimizar";
+            BtnMinimizar.Size = new Size(74, 55);
+            BtnMinimizar.TabIndex = 17;
+            BtnMinimizar.Text = "_";
+            BtnMinimizar.UseVisualStyleBackColor = false;
+            BtnMinimizar.Click += BtnMinimizar_Click;
+            // 
+            // flpProblemas
+            // 
+            flpProblemas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            flpProblemas.AutoScroll = true;
+            flpProblemas.FlowDirection = FlowDirection.TopDown;
+            flpProblemas.Location = new Point(12, 187);
+            flpProblemas.Name = "flpProblemas";
+            flpProblemas.Size = new Size(1357, 459);
+            flpProblemas.TabIndex = 2;
+            flpProblemas.WrapContents = false;
             // 
             // label1
             // 
-            label1.AutoSize = true;
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("OCR A Extended", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.WhiteSmoke;
-            label1.Location = new Point(507, 124);
+            label1.Location = new Point(551, 124);
             label1.Name = "label1";
             label1.Size = new Size(328, 46);
             label1.TabIndex = 14;
             label1.Text = "Problem Set";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblTituloApp
             // 
@@ -102,7 +126,8 @@
             // panelTop
             // 
             panelTop.BackColor = Color.White;
-            panelTop.Controls.Add(button1);
+            panelTop.Controls.Add(BtnMinimizar);
+            panelTop.Controls.Add(BtnSalir);
             panelTop.Controls.Add(lblTituloApp);
             panelTop.Controls.Add(pBoxLineas);
             panelTop.Dock = DockStyle.Top;
@@ -120,19 +145,20 @@
             ClientSize = new Size(1381, 646);
             Controls.Add(panelTop);
             Controls.Add(label1);
-            Controls.Add(flowLayoutPanel1);
+            Controls.Add(flpProblemas);
             FormBorderStyle = FormBorderStyle.None;
+            MinimumSize = new Size(850, 500);
             Name = "ListadoProblemas";
+            StartPosition = FormStartPosition.CenterScreen;
             WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)pBoxLineas).EndInit();
             panelTop.ResumeLayout(false);
             panelTop.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
-        private FlowLayoutPanel flowLayoutPanel1;
+        private FlowLayoutPanel flpProblemas;
         private Label label1;
         private Label lblTituloApp;
         private PictureBox pBoxLineas;
