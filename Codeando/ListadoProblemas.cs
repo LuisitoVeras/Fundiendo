@@ -56,9 +56,15 @@ namespace Codeando.Presentation
 
         private void AbrirProblema(Problema prob)
         {
-            MessageBox.Show($"Revisa esta parte, hay que conectarla a lo tuyo Lui"); //Temp
-            //Luis, aquí cambia eto, esto debe dirigir a la pestaña que tu tiene como dashboard, lo dejé así mientras tanto.
-            MessageBox.Show($"Seleccionaste: {prob.titulo_problema}");
+            DashBoard dashboardProblema = new DashBoard();
+            dashboardProblema.SeleccionarProblema(prob);
+            abrirFormulario(dashboardProblema);
+        }
+
+        private async void abrirFormulario(Form form)
+        {
+            form.Show();
+            this.Hide();
         }
 
         private bool mensajeConfirmar(string pregunta, string palabraConfirmacion)

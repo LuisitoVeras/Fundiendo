@@ -396,7 +396,7 @@ namespace Codeando.Presentation
 
         }
 
-        private void SeleccionarProblema(Problema prob)
+        public void SeleccionarProblema(Problema prob)
         {
             lblTituloProblema.Text = prob.titulo_problema;
             lblDificultad.Text = prob.dificultad_problema;
