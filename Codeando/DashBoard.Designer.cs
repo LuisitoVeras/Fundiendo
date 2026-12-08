@@ -32,6 +32,7 @@
             BtnCompilar = new Button();
             panelLineasCodigo = new Panel();
             panelTop = new Panel();
+            icbFlechaAtras = new FontAwesome.Sharp.IconButton();
             lblTituloApp = new Label();
             pBoxLineas = new PictureBox();
             flpSideBar = new FlowLayoutPanel();
@@ -95,6 +96,7 @@
             // panelTop
             // 
             panelTop.BackColor = Color.White;
+            panelTop.Controls.Add(icbFlechaAtras);
             panelTop.Controls.Add(BtnSalir);
             panelTop.Controls.Add(lblTituloApp);
             panelTop.Controls.Add(pBoxLineas);
@@ -104,6 +106,22 @@
             panelTop.Name = "panelTop";
             panelTop.Size = new Size(1830, 55);
             panelTop.TabIndex = 9;
+            // 
+            // icbFlechaAtras
+            // 
+            icbFlechaAtras.Dock = DockStyle.Right;
+            icbFlechaAtras.FlatAppearance.BorderSize = 0;
+            icbFlechaAtras.FlatStyle = FlatStyle.Flat;
+            icbFlechaAtras.IconChar = FontAwesome.Sharp.IconChar.None;
+            icbFlechaAtras.IconColor = Color.Black;
+            icbFlechaAtras.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            icbFlechaAtras.IconSize = 30;
+            icbFlechaAtras.Location = new Point(1662, 0);
+            icbFlechaAtras.Name = "icbFlechaAtras";
+            icbFlechaAtras.Size = new Size(94, 55);
+            icbFlechaAtras.TabIndex = 13;
+            icbFlechaAtras.UseVisualStyleBackColor = true;
+            icbFlechaAtras.Click += icbFlechaAtras_Click;
             // 
             // lblTituloApp
             // 
@@ -254,5 +272,6 @@
         private Label lblTituloProblema;
         private Label lblDificultad;
         private RichTextBox RtbDescripcionProblema;
+        private FontAwesome.Sharp.IconButton icbFlechaAtras;
     }
 }

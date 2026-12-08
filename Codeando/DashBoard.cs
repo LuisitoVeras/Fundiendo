@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
+using FontAwesome.Sharp;
 
 namespace Codeando.Presentation
 {
@@ -160,6 +161,12 @@ namespace Codeando.Presentation
             panelLineasCodigo.Controls.Add(editorCodigo1);
         }
 
+        private void InicializarFlechaAtras()
+        {
+            icbFlechaAtras.IconChar = IconChar.ArrowLeft;
+            icbFlechaAtras.IconSize = 20;
+            icbFlechaAtras.Cursor = Cursors.Hand;
+        }
         private void EstirarDashboard()
         {
             if (this.ClientSize.Width <= 100 || this.ClientSize.Height <= 100) return;
@@ -278,7 +285,7 @@ namespace Codeando.Presentation
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
                 Location = new Point(10, 8),
                 AutoSize = true,
-                
+
                 MaximumSize = new Size(anchoTarjeta - 20, 0)
             };
 
@@ -315,6 +322,7 @@ namespace Codeando.Presentation
         {
             EstirarDashboard();
             cargarProblemas();
+            InicializarFlechaAtras();
 
             // Selecciona el primer problema automáticamente al abrir (opcional, pero evita que se vea "Temporal")
             if (flpSideBar.Controls.Count > 0 && flpSideBar.Controls[0].Tag is Problema primerProb)
@@ -490,6 +498,12 @@ namespace Codeando.Presentation
         private void panelLineasCodigo_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void icbFlechaAtras_Click(object sender, EventArgs e)
+        {
+            ListadoProblemas paginaProblemas = new ListadoProblemas();
+            abrirFormulario(paginaProblemas);
         }
     }
 }
