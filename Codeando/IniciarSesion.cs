@@ -15,6 +15,7 @@ namespace Codeando.Presentation
         public IniciarSesion()
         {
             InitializeComponent();
+            //prueba de commit
         }
 
         #region variables globales
