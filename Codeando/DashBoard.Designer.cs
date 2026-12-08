@@ -53,11 +53,12 @@
             // 
             BtnSalir.BackColor = Color.Transparent;
             BtnSalir.BackgroundImageLayout = ImageLayout.None;
+            BtnSalir.Dock = DockStyle.Right;
             BtnSalir.FlatAppearance.BorderSize = 0;
             BtnSalir.FlatStyle = FlatStyle.Flat;
             BtnSalir.Font = new Font("OCR A Extended", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BtnSalir.ForeColor = Color.Black;
-            BtnSalir.Location = new Point(1758, 0);
+            BtnSalir.Location = new Point(1756, 0);
             BtnSalir.Name = "BtnSalir";
             BtnSalir.Size = new Size(74, 55);
             BtnSalir.TabIndex = 11;
@@ -161,9 +162,10 @@
             flpDashBoard.Controls.Add(flpSideBar);
             flpDashBoard.Controls.Add(panelProblema);
             flpDashBoard.Controls.Add(panelCodigo);
+            flpDashBoard.Dock = DockStyle.Bottom;
             flpDashBoard.Location = new Point(0, 61);
             flpDashBoard.Name = "flpDashBoard";
-            flpDashBoard.Size = new Size(1822, 809);
+            flpDashBoard.Size = new Size(1830, 809);
             flpDashBoard.TabIndex = 12;
             flpDashBoard.Paint += flpDashBoard_Paint;
             // 

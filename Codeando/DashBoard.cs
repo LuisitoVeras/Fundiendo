@@ -29,10 +29,32 @@ namespace Codeando.Presentation
         public DashBoard()
         {
             InitializeComponent();
+
+            // ===== Configuración del layout (lo nuevo) =====
+            panelTop.Dock = DockStyle.Top;
+
+            flpDashBoard.Dock = DockStyle.Fill;
+            flpDashBoard.Padding = Padding.Empty;
+            flpDashBoard.Margin = Padding.Empty;
+            flpDashBoard.WrapContents = false;
+            flpDashBoard.AutoScroll = false;
+            flpDashBoard.FlowDirection = FlowDirection.LeftToRight;
+
+            flpSideBar.Margin = new Padding(0);
+            panelProblema.Margin = new Padding(0);
+            panelCodigo.Margin = new Padding(0);
+
+            flpDashBoard.BringToFront();
+            // ================================================
+
             InicializarEditor();
-            cargarProblemas();
+
             panelTop.MouseDown += MoverVentana_MouseDown;
             lblTituloApp.MouseDown += MoverVentana_MouseDown;
+
+            this.WindowState = FormWindowState.Maximized;
+
+            this.Resize += (s, e) => EstirarDashboard();
         }
 
         private void DashBoard_FormClosed(object sender, FormClosedEventArgs e)
@@ -138,6 +160,20 @@ namespace Codeando.Presentation
             panelLineasCodigo.Controls.Add(editorCodigo1);
         }
 
+        private void EstirarDashboard()
+        {
+            if (this.ClientSize.Width <= 100 || this.ClientSize.Height <= 100) return;
+
+            int altoColumna = flpDashBoard.ClientSize.Height;
+            flpSideBar.Height = altoColumna;
+            panelProblema.Height = altoColumna;
+            panelCodigo.Height = altoColumna;
+
+            BtnCompilar.Top = panelCodigo.ClientSize.Height - BtnCompilar.Height - 12;
+            panelLineasCodigo.Height = BtnCompilar.Top - panelLineasCodigo.Top - 12;
+
+            AjustarTitulo(lblTituloProblema.Text);
+        }
 
         public void ponerTextoCodigo(string codigo)
         {
@@ -277,7 +313,14 @@ namespace Codeando.Presentation
 
         private void DashBoard_Load(object sender, EventArgs e)
         {
+            EstirarDashboard();
+            cargarProblemas();
 
+            // Selecciona el primer problema automáticamente al abrir (opcional, pero evita que se vea "Temporal")
+            if (flpSideBar.Controls.Count > 0 && flpSideBar.Controls[0].Tag is Problema primerProb)
+            {
+                SeleccionarProblema(primerProb);
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
