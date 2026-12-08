@@ -203,11 +203,9 @@ namespace Codeando.Presentation
 
                 tarjeta.Controls.Add(titulo);
 
-                // Posiciona la dificultad justo debajo de donde terminó el título (sea de 1 o 2 líneas)
                 dificultad.Location = new Point(10, titulo.Bottom + 4);
                 tarjeta.Controls.Add(dificultad);
 
-                // Ajusta el alto final de la tarjeta para que abrace el contenido con margen inferior
                 tarjeta.Height = dificultad.Bottom + 8;
 
                 flpSideBar.Controls.Add(tarjeta);
@@ -220,7 +218,6 @@ namespace Codeando.Presentation
 
         private Panel crearTarjeta(Problema prob, FlowLayoutPanel sidebar)
         {
-            // Si aparece la barra de scroll vertical en el sidebar, resta 24 en lugar de 16 para que no choque
             int ancho = sidebar.ClientSize.Width - 20;
 
             Panel tarjeta = new Panel
@@ -245,7 +242,7 @@ namespace Codeando.Presentation
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
                 Location = new Point(10, 8),
                 AutoSize = true,
-                // Fuerza el salto de línea por palabra antes de llegar al borde derecho (10px izq + 10px der = 20)
+                
                 MaximumSize = new Size(anchoTarjeta - 20, 0)
             };
 
