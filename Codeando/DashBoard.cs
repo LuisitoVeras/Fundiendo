@@ -198,11 +198,18 @@ namespace Codeando.Presentation
             foreach (Problema prob in listaProblemas)
             {
                 Panel tarjeta = crearTarjeta(prob, flpSideBar);
-                Label titulo = crearTitulo(prob.id_problema, prob.titulo_problema);
+                Label titulo = crearTitulo(prob.id_problema, prob.titulo_problema, tarjeta.Width);
                 Label dificultad = crearDificultad(prob.dificultad_problema);
 
                 tarjeta.Controls.Add(titulo);
+
+                // Posiciona la dificultad justo debajo de donde terminó el título (sea de 1 o 2 líneas)
+                dificultad.Location = new Point(10, titulo.Bottom + 4);
                 tarjeta.Controls.Add(dificultad);
+
+                // Ajusta el alto final de la tarjeta para que abrace el contenido con margen inferior
+                tarjeta.Height = dificultad.Bottom + 8;
+
                 flpSideBar.Controls.Add(tarjeta);
 
                 tarjeta.Click += (s, e) => SeleccionarProblema(prob);
@@ -211,12 +218,14 @@ namespace Codeando.Presentation
             }
         }
 
-
         private Panel crearTarjeta(Problema prob, FlowLayoutPanel sidebar)
         {
+            // Si aparece la barra de scroll vertical en el sidebar, resta 24 en lugar de 16 para que no choque
+            int ancho = sidebar.ClientSize.Width - 20;
+
             Panel tarjeta = new Panel
             {
-                Width = sidebar.ClientSize.Width - 16,
+                Width = ancho,
                 Height = 60,
                 BackColor = Color.FromArgb(37, 37, 38),
                 Margin = new Padding(4, 0, 4, 8),
@@ -227,7 +236,7 @@ namespace Codeando.Presentation
             return tarjeta;
         }
 
-        private Label crearTitulo(long idProblema, string tituloProblema)
+        private Label crearTitulo(long idProblema, string tituloProblema, int anchoTarjeta)
         {
             Label lblTitulo = new Label
             {
@@ -235,7 +244,9 @@ namespace Codeando.Presentation
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
                 Location = new Point(10, 8),
-                AutoSize = true
+                AutoSize = true,
+                // Fuerza el salto de línea por palabra antes de llegar al borde derecho (10px izq + 10px der = 20)
+                MaximumSize = new Size(anchoTarjeta - 20, 0)
             };
 
             return lblTitulo;
@@ -248,7 +259,6 @@ namespace Codeando.Presentation
                 Text = dificultadProblema,
                 ForeColor = ObtenerColorDificultad(dificultadProblema),
                 Font = new Font("Segoe UI", 8.5f, FontStyle.Regular),
-                Location = new Point(10, 33),
                 AutoSize = true
             };
 
@@ -398,12 +408,34 @@ namespace Codeando.Presentation
 
         public void SeleccionarProblema(Problema prob)
         {
+            AjustarTitulo(prob.titulo_problema);
+
             lblTituloProblema.Text = prob.titulo_problema;
             lblDificultad.Text = prob.dificultad_problema;
             lblDificultad.ForeColor = ObtenerColorDificultad(lblDificultad.Text);
             RtbDescripcionProblema.Text = prob.descripcion_problema;
             editorCodigo1.Text = prob.setup_problema;
 
+        }
+
+        private void AjustarTitulo(string nuevoTitulo)
+        {
+            if (panelProblema.ClientSize.Width <= 40) return;
+
+            // 1. Tamaño fijo legible
+            lblTituloProblema.Font = new Font(lblTituloProblema.Font.FontFamily, 18f, lblTituloProblema.Font.Style);
+
+            // 2. Activa el salto de línea por palabra al ancho exacto del panel
+            lblTituloProblema.AutoSize = true;
+            int anchoMaximo = panelProblema.ClientSize.Width - (lblTituloProblema.Left * 2);
+            lblTituloProblema.MaximumSize = new Size(anchoMaximo, 0);
+
+            lblTituloProblema.Text = nuevoTitulo;
+
+            // 3. Empuja la dificultad y RtbDescripcionProblema debajo de donde terminó el título
+            lblDificultad.Top = lblTituloProblema.Bottom + 8;
+            RtbDescripcionProblema.Top = lblDificultad.Bottom + 16;
+            RtbDescripcionProblema.Height = panelProblema.ClientSize.Height - RtbDescripcionProblema.Top - 16;
         }
 
         private void MoverVentana_MouseDown(object sender, MouseEventArgs e)

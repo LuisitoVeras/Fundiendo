@@ -140,7 +140,7 @@
             flpSideBar.Location = new Point(3, 3);
             flpSideBar.Name = "flpSideBar";
             flpSideBar.Padding = new Padding(5, 10, 5, 10);
-            flpSideBar.Size = new Size(313, 790);
+            flpSideBar.Size = new Size(310, 784);
             flpSideBar.TabIndex = 10;
             flpSideBar.WrapContents = false;
             flpSideBar.Paint += flpSideBar_Paint;
@@ -149,7 +149,7 @@
             // 
             panelCodigo.Controls.Add(BtnCompilar);
             panelCodigo.Controls.Add(panelLineasCodigo);
-            panelCodigo.Location = new Point(755, 3);
+            panelCodigo.Location = new Point(746, 3);
             panelCodigo.Name = "panelCodigo";
             panelCodigo.Padding = new Padding(10);
             panelCodigo.Size = new Size(999, 773);
@@ -174,7 +174,8 @@
             panelProblema.Controls.Add(lblDificultad);
             panelProblema.Controls.Add(lblTituloProblema);
             panelProblema.ForeColor = Color.WhiteSmoke;
-            panelProblema.Location = new Point(322, 3);
+            panelProblema.Location = new Point(316, 0);
+            panelProblema.Margin = new Padding(0);
             panelProblema.Name = "panelProblema";
             panelProblema.Size = new Size(427, 790);
             panelProblema.TabIndex = 13;
