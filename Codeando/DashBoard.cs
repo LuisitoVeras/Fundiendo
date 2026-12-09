@@ -15,6 +15,9 @@ namespace Codeando.Presentation
 {
     public partial class DashBoard : Form
     {
+        public bool volver { get; private set; } = false;
+
+        public Problema problemaelegido;
         public const int WM_NCLBUTTONDOWN = 0xA1;
         public const int HT_CAPTION = 0x2;
 
@@ -60,7 +63,7 @@ namespace Codeando.Presentation
 
         private void DashBoard_FormClosed(object sender, FormClosedEventArgs e)
         {
-            Application.Exit();
+            
         }
 
         #region metodos
@@ -320,14 +323,11 @@ namespace Codeando.Presentation
         private void DashBoard_Load(object sender, EventArgs e)
         {
             EstirarDashboard();
+            SeleccionarProblema(problemaelegido);
             cargarProblemas();
             InicializarFlechaAtras();
 
             // Selecciona el primer problema automáticamente al abrir (opcional, pero evita que se vea "Temporal")
-            if (flpSideBar.Controls.Count > 0 && flpSideBar.Controls[0].Tag is Problema primerProb)
-            {
-                SeleccionarProblema(primerProb);
-            }
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -455,14 +455,17 @@ namespace Codeando.Presentation
 
         public void SeleccionarProblema(Problema prob)
         {
-            AjustarTitulo(prob.titulo_problema);
+            if (prob == null || editorCodigo1 == null || editorCodigo1.IsDisposed) return;
 
-            lblTituloProblema.Text = prob.titulo_problema;
-            lblDificultad.Text = prob.dificultad_problema;
+            AjustarTitulo(prob.titulo_problema ?? "");
+
+            lblTituloProblema.Text = prob.titulo_problema ?? "";
+            lblDificultad.Text = prob.dificultad_problema ?? "";
             lblDificultad.ForeColor = ObtenerColorDificultad(lblDificultad.Text);
-            RtbDescripcionProblema.Text = prob.descripcion_problema;
-            editorCodigo1.Text = prob.setup_problema;
+            RtbDescripcionProblema.Text = prob.descripcion_problema ?? "";
 
+            // ScintillaNET falla si le pasas null; usa ?? string.Empty
+            editorCodigo1.Text = prob.setup_problema ?? string.Empty;
         }
 
         private void AjustarTitulo(string nuevoTitulo)
@@ -501,8 +504,8 @@ namespace Codeando.Presentation
 
         private void icbFlechaAtras_Click(object sender, EventArgs e)
         {
-            ListadoProblemas paginaProblemas = new ListadoProblemas();
-            abrirFormulario(paginaProblemas);
+            volver = true;
+            this.Close();
         }
     }
 }

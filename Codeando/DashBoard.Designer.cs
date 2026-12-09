@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             Button BtnSalir;
             BtnCompilar = new Button();
             panelLineasCodigo = new Panel();
@@ -42,6 +43,7 @@
             RtbDescripcionProblema = new RichTextBox();
             lblDificultad = new Label();
             lblTituloProblema = new Label();
+            timer1 = new System.Windows.Forms.Timer(components);
             BtnSalir = new Button();
             panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pBoxLineas).BeginInit();
@@ -273,5 +275,6 @@
         private Label lblDificultad;
         private RichTextBox RtbDescripcionProblema;
         private FontAwesome.Sharp.IconButton icbFlechaAtras;
+        private System.Windows.Forms.Timer timer1;
     }
 }

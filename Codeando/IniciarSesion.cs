@@ -12,6 +12,9 @@ namespace Codeando.Presentation
 {
     public partial class IniciarSesion : Form
     {
+
+        public bool entrar { get; private set; } = false;
+
         public IniciarSesion()
         {
             InitializeComponent();
@@ -50,25 +53,17 @@ namespace Codeando.Presentation
 
         private async void abrirFormulario(Form form)
         {
+            this.Close();
             form.Show();
-            this.Hide();
         }
-        private async void verificarUsuario()
+        public bool verificarUsuario()
         {
             var usuario = new NUser();
             bool existe = usuario.verificarUsuario(txtUsuario.Text, txtContraseña.Text);
 
-            if (existe)
-            {
-                ListadoProblemas dashBoard = new ListadoProblemas();
-                await Task.Delay(1);
-                abrirFormulario(dashBoard);
-            }
-
-            else
-            {
-                mensajeError("Datos incorrectos, intente nuevamente.");
-            }
+            if (existe) return true;
+            return false;
+            
         }
 
         public void EmitirSonidoMinecraft()
@@ -84,7 +79,17 @@ namespace Codeando.Presentation
 
         private void button1_Click(object sender, EventArgs e)
         {
-            verificarUsuario();
+            if (verificarUsuario())
+            {
+                entrar = true;
+                this.Close();
+            }
+
+            else
+            {
+                mensajeError("Datos incorrectos, intente nuevamente.");
+            }
+        
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)

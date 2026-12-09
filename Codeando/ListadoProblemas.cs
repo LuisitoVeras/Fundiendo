@@ -11,6 +11,8 @@ namespace Codeando.Presentation
     {
         // Guardamos la lista en memoria para filtrarla fácil después
         private List<Problema> listaProblemas = new List<Problema>();
+        public bool entrar { get; private set; } = false;
+        public Problema problemaElegido { get; private set; } 
 
         public ListadoProblemas()
         {
@@ -56,9 +58,9 @@ namespace Codeando.Presentation
 
         private void AbrirProblema(Problema prob)
         {
-            DashBoard dashboardProblema = new DashBoard();
-            dashboardProblema.SeleccionarProblema(prob);
-            abrirFormulario(dashboardProblema);
+            entrar = true;
+            problemaElegido = prob;
+            this.Close();
         }
 
         private async void abrirFormulario(Form form)
